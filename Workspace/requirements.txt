@@ -1,0 +1,4 @@
+The application must use PostgreSQL.
+All endpoints must require authentication.
+Orders must be processed asynchronously.
+Customer data must be retained for 12 months.
