@@ -5,7 +5,8 @@ public class ToolRegistry
     public ToolRegistry()
         : this([
             new("ListFiles", true, true, false, "files.read", TimeSpan.FromSeconds(5)),
-            new("ReadFile", true, true, false, "files.read", TimeSpan.FromSeconds(5))
+            new("ReadFile", true, true, false, "files.read", TimeSpan.FromSeconds(5)),
+            new("SearchCode", true, true, false, "files.read", TimeSpan.FromSeconds(5))
         ])
     {
     }

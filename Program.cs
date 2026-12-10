@@ -54,6 +54,21 @@ using var toolDefinitions = JsonDocument.Parse("""
             "additionalProperties": false
         },
         "strict": true
+    },
+    {
+        "type": "function",
+        "name": "SearchCode",
+        "description": "Searches literal text case-insensitively in permitted workspace files only. Each result includes a filename, line number and matching text (bounded to 500 characters, with truncation indicated). Returns up to 20 matches per page. Start with page 1. When hasMore is true, request nextPage or refine the query; if nextPage is null, refine the query. Pagination assumes files remain unchanged between calls.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": { "type": "string", "minLength": 1, "maxLength": 200 },
+                "page": { "type": "integer", "minimum": 1, "maximum": 100 }
+            },
+            "required": ["query", "page"],
+            "additionalProperties": false
+        },
+        "strict": true
     }
 ]
 """);
@@ -61,7 +76,9 @@ using var toolDefinitions = JsonDocument.Parse("""
 //++++++++++++++++ exec loop +++++++++++++++++++
 string? previousResponseId = null;
 
-object input = """
+object input = args.Contains("--investigate-authentication", StringComparer.Ordinal)
+    ? "Investigate how authentication is implemented in the project. Use SearchCode to locate relevant evidence, retrieve additional file context if necessary, and identify inconsistencies with the requirements. Include filenames and line numbers in your answer."
+    : """
     Explore the available workspace files.
     Determine the purpose of the project and identify
     inconsistencies between requirements and architecture.
